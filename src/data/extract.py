@@ -487,14 +487,40 @@ def get_files(
     warning: bool=True,
 ) -> List[Tuple[str, str]]:
     
+    def _safe_output_subdir(input_file: str) -> str:
+        """
+        Build a relative output directory from an input path.
+        Keeps absolute inputs inside `output_dataset_dir` instead of escaping it.
+        """
+        normalized = os.path.normpath(input_file)
+        if os.path.isabs(normalized):
+            # Absolute upload paths can be very long (e.g. Gradio temp dirs on Windows).
+            # Use only the file stem to keep output paths compact and stable.
+            stem = os.path.splitext(os.path.basename(normalized))[0]
+            stem = stem.strip() or "input"
+            return stem
+
+        no_suffix = os.path.splitext(normalized)[0]
+        no_suffix = no_suffix.lstrip("/\\")
+
+        safe_parts: List[str] = []
+        for part in no_suffix.replace("/", os.sep).split(os.sep):
+            if part in ("", ".", ".."):
+                continue
+            safe_parts.append(part.replace(":", "_"))
+
+        if not safe_parts:
+            fallback = os.path.splitext(os.path.basename(normalized))[0] or "input"
+            safe_parts = [fallback]
+
+        return os.path.join(*safe_parts)
+
     files = [] # (input_file, output_dir)
     if inputs is not None: # specified input file(s)
         vis = {}
         inputs = inputs.split(',')
         for file in inputs:
-            file_name = file.removeprefix("./")
-            # remove suffix
-            file_name = '.'.join(file_name.split('.')[:-1])
+            file_name = _safe_output_subdir(file)
             output_dir = os.path.join(output_dataset_dir, file_name)
             raw_data_npz = os.path.join(output_dir, data_name)
             if not force_override and os.path.exists(raw_data_npz):

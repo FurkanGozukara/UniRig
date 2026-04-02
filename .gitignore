@@ -15,7 +15,7 @@ tmp/
 wandb/
 lightning_logs/
 *.log
-
+models
 # ignore experiments
 experiments/
 results/
