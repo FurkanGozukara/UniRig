@@ -1,3 +1,65 @@
+<!-- SECOURSES:START -->
+<div align="center">
+
+# UniRig: Automatic 3D Character Rigging for the TRELLIS 2 App
+
+**AI rigging that predicts a skeleton and skin weights for humans, animals and objects. SECourses uses this fork for the Rigging tab of its TRELLIS 2 app.**
+
+<a href="https://www.patreon.com/posts/147686623"><img src="https://img.shields.io/badge/Patreon-Get%20the%20files-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" alt="TRELLIS 2 App: Image to 3D Mesh &amp; Texture With UniRig Auto Rigging"></a>
+<a href="https://furkangozukara.com/apps/trellis-2-app-image-to-3d-mesh-texture-with-unirig-auto-rigging/"><img src="https://img.shields.io/badge/Guide-furkangozukara.com-0EA5E9?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Guide on furkangozukara.com"></a>
+<a href="https://www.youtube.com/@SECourses"><img src="https://img.shields.io/badge/YouTube-SECourses-C50C0C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="SECourses video tutorial on YouTube"></a>
+<a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388"><img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="SECourses Discord community"></a>
+
+</div>
+
+> [!IMPORTANT]
+> **This copy is made for SECourses Patreon members.** Get the 1-click installer, the files and every update from this Patreon post: **[TRELLIS 2 App: Image to 3D Mesh & Texture With UniRig Auto Rigging](https://www.patreon.com/posts/147686623)**
+>
+> Not a member, or have a question about the SECourses files? Ask me through [the About page of furkangozukara.com](https://furkangozukara.com/about/).
+>
+> Original project: [VAST-AI-Research/UniRig](https://github.com/VAST-AI-Research/UniRig)
+
+UniRig is a SIGGRAPH 2025 project from Tsinghua University and Tripo. Give it a mesh without bones, and it predicts a fitting skeleton and then the weights that tie the surface to each bone.
+
+The SECourses TRELLIS 2 installer clones this fork next to the main app. Our change lets the released checkpoints load with current PyTorch Lightning versions and keeps the output paths short and safe when a file comes from the Gradio interface on Windows. In the app you upload an OBJ, FBX, GLB or VRM file, rig it, export FBX or GLB and preview a walk, dance or idle movement.
+
+## 📖 Guides on furkangozukara.com
+
+- [TRELLIS 2 App: Image to 3D Mesh & Texture With UniRig Auto Rigging](https://furkangozukara.com/apps/trellis-2-app-image-to-3d-mesh-texture-with-unirig-auto-rigging/): Microsoft TRELLIS 2 premium app generates top quality 3D models with mesh and texture from images, with libraries precompiled for RTX 1000 to 5000 series GPUs.
+- [Image to 3D Model with Local AI: Pixal3D vs TRELLIS.2 Tested](https://furkangozukara.com/guides/image-to-3d-model-ai-local/): Turn one photo into a 3D model on your own GPU: Pixal3D vs TRELLIS.2 in ComfyUI and our Hi3DGen app, tested with times, VRAM, print fixes and texturing.
+- [Image to 3D Generation Apps](https://furkangozukara.com/topics/image-to-3d/): Generate 3D meshes from images: TRELLIS, TRELLIS 2, Hi3DGen, Hunyuan3D, TripoSR, TripoSF and SAM 3D Objects, with installers and tutorials.
+- [Blender Full Course: 3D Modeling, Materials, Rendering & Animation (14 Lectures)](https://furkangozukara.com/playlists/blender-full-course-3d-modeling-materials-rendering-animation-14/): Learn Blender from zero with this free 14-lecture full course: 3D modeling, sculpting, materials, UVs, lighting, rendering, Geometry Nodes, rigging.
+
+## 🧩 Related SECourses apps and posts
+
+- **[SECourses Cutout Studio V1: AI Background Remover & Motion Capture](https://www.patreon.com/posts/121679760)**: SECourses Cutout Studio V1.0 removes backgrounds from pictures and video and turns videos of people into FBX, BVH and Unreal Engine 5 motion capture. ([guide](https://furkangozukara.com/apps/secourses-cutout-studio-v1-ai-background-remover-motion-capture/))
+- **[Hi3DGen Image to 3D Mesh Generator App: 1-Click Windows & Cloud](https://www.patreon.com/posts/130766890)**: Hi3DGen turns a single image into a detailed, UV-unwrapped 3D mesh on your own PC; on an RTX 5090 our dwarf example became a 344,622-face mesh in 1 minute. ([guide](https://furkangozukara.com/apps/hi3dgen-image-to-3d-mesh-generator-app-1-click-windows-cloud/))
+- **[TRELLIS Image to 3D: 1-Click Installers With Multi-Image Input](https://www.patreon.com/posts/117470976)**: TRELLIS V10 turns one image or 2 to 4 views of an object into a textured GLB mesh, a Gaussian splat PLY and an MP4 turntable preview, with low VRAM presets. ([guide](https://furkangozukara.com/apps/trellis-image-to-3d-1-click-installers-with-multi-image-input/))
+
+## ❓ Questions and answers
+
+**How can I use UniRig on Windows without a manual setup?**
+
+Install the [TRELLIS 2 app from Patreon](https://www.patreon.com/posts/147686623). It sets up UniRig with the needed libraries and gives it its own Rigging tab.
+
+**Can I rig a model that I did not make with TRELLIS 2?**
+
+Yes. The Rigging tab accepts your own OBJ, FBX, GLB and VRM files.
+
+**How do I get real movement for a rigged character?**
+
+The app has simple test movements. To capture movement from a video of a person, see [SECourses Cutout Studio](https://www.patreon.com/posts/121679760), which exports FBX and BVH animation.
+
+## 🔗 SECourses links
+
+[Patreon](https://www.patreon.com/c/SECourses) · [furkangozukara.com](https://furkangozukara.com/) · [YouTube](https://www.youtube.com/@SECourses) · [Discord](https://discord.com/servers/software-engineering-courses-secourses-772774097734074388) · [Stable Diffusion and generative AI hub](https://github.com/FurkanGozukara/Stable-Diffusion) · [About Dr. Furkan Gözükara](https://furkangozukara.com/about/)
+
+---
+
+## Original project README
+
+<!-- SECOURSES:END -->
+
 # UniRig: One Model to Rig Them All
 
 <div align="center">
